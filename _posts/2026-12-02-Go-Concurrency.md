@@ -1,6 +1,7 @@
 ---
 layout: post
-title: "Go Concurrency: Goroutine, Channel, dan Worker Pool"
+title: "Go Concurrency"
+description: "Goroutine, Channel, dan Worker Pool"
 date: 2026-12-02 14:00:00 +0700
 categories: [Golang, Backend Engineering]
 tags: [golang, concurrency, goroutine, channel, worker-pool, backend]

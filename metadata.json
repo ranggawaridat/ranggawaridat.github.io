@@ -1,0 +1,6 @@
+{
+  "name": "Rangga Waridat — Archive & Projects",
+  "description": "Personal engineering archive, technical notes, and curated live web projects by Rangga Waridat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

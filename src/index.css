@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #202124;
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.pixel-art-crisp {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.prose-archive {
+  color: #374151;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.prose-archive h1,
+.prose-archive h2,
+.prose-archive h3,
+.prose-archive h4 {
+  color: #111827;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.25;
+}
+
+.prose-archive h2 {
+  font-size: 1.45rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.prose-archive h3 {
+  font-size: 1.15rem;
+}
+
+.prose-archive p {
+  margin-top: 0;
+  margin-bottom: 1.15rem;
+}
+
+.prose-archive ul,
+.prose-archive ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.prose-archive ul {
+  list-style-type: disc;
+}
+
+.prose-archive ol {
+  list-style-type: decimal;
+}
+
+.prose-archive li {
+  margin-bottom: 0.45rem;
+}
+
+.prose-archive blockquote {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid #dbeafe;
+  background: #eff6ff;
+  color: #1e3a8a;
+}
+
+.prose-archive blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.prose-archive pre {
+  margin: 1.4rem 0;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  border: 1px solid #e5e7eb;
+  background: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #1e293b;
+}
+
+.prose-archive code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+}
+
+.prose-archive :not(pre) > code {
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.35rem;
+  background: #f3f4f6;
+  color: #1d4ed8;
+}
+
+.prose-archive a {
+  color: #2563eb;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose-archive table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.9rem;
+}
+
+.prose-archive th,
+.prose-archive td {
+  border: 1px solid #e5e7eb;
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+}
+
+.prose-archive th {
+  background: #f8fafc;
+  color: #111827;
+}

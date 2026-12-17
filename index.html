@@ -1,140 +1,101 @@
----
-layout: default
-title: "Home"
-seo_title: "Rangga Waridat — Catatan Belajar Programming & Backend"
-description: "Arsip belajar programming, backend, dan software engineering. Catatan kode, eksperimen, dan project."
----
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <title>Rangga Waridat — Personal Notes &amp; Project Experiments</title>
+    <meta
+      name="description"
+      content="Arsip belajar programming, catatan backend Go, serta kumpulan project aplikasi web interaktif dan prototipe karya Rangga Waridat."
+    />
+    <meta
+      name="keywords"
+      content="Rangga Waridat, Backend Engineering, Go, Golang, Catatan Belajar Programming, Portfolio Developer Indonesia, GitHub Pages"
+    />
+    <meta name="author" content="Rangga Waridat" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href="https://ranggawaridat.github.io/" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="apple-touch-icon" href="./favicon.png" />
 
-<section class="home-hero" aria-labelledby="home-title">
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="Rangga Waridat" />
+    <meta
+      property="og:title"
+      content="Rangga Waridat — Personal Notes &amp; Project Experiments"
+    />
+    <meta
+      property="og:description"
+      content="Arsip belajar programming, catatan backend Go, serta kumpulan project aplikasi web interaktif dan prototipe karya Rangga Waridat."
+    />
+    <meta property="og:url" content="https://ranggawaridat.github.io/" />
+    <meta
+      property="og:image"
+      content="https://ranggawaridat.github.io/images/rangga-portrait-transparent.png"
+    />
+    <meta property="og:image:alt" content="Rangga Waridat" />
 
-    <div class="hero-meta">
-        <span>00</span>
-        <span>ARCHIVE</span>
-    </div>
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Rangga Waridat — Personal Notes &amp; Project Experiments"
+    />
+    <meta
+      name="twitter:description"
+      content="Arsip belajar programming, catatan backend Go, serta kumpulan project aplikasi web interaktif dan prototipe karya Rangga Waridat."
+    />
+    <meta
+      name="twitter:image"
+      content="https://ranggawaridat.github.io/images/rangga-portrait-transparent.png"
+    />
 
-    <div class="hero-content">
-        <p class="hero-kicker">A personal collection of thoughts, notes, and things learned.</p>
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://ranggawaridat.github.io/#website",
+            "name": "Rangga Waridat",
+            "url": "https://ranggawaridat.github.io/",
+            "description": "Arsip belajar programming, catatan backend Go, serta kumpulan project aplikasi web interaktif dan prototipe karya Rangga Waridat.",
+            "inLanguage": "id",
+            "publisher": { "@id": "https://ranggawaridat.github.io/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://ranggawaridat.github.io/#person",
+            "name": "Rangga Waridat",
+            "url": "https://ranggawaridat.github.io/",
+            "email": "mailto:ranggawaridat@gmail.com",
+            "image": "https://ranggawaridat.github.io/images/rangga-portrait-transparent.png",
+            "sameAs": [
+              "https://github.com/ranggawaridat",
+              "https://instagram.com/ranggawaridat"
+            ]
+          }
+        ]
+      }
+    </script>
 
-        <h1 id="home-title">
-            A record of<br>
-            what I learn.
-        </h1>
-
-        <p class="hero-subtitle">
-            I write things down so I can return to them.
-        </p>
-    </div>
-
-    <div class="hero-footer">
-        <span>Learning, writing, remembering.</span>
-        <span>↓</span>
-    </div>
-
-</section>
-
-<section class="articles" aria-labelledby="articles-title">
-
-    <div class="section-heading" id="articles">
-    <div>
-            <p class="section-kicker">01 / NOTES</p>
-        </div>
-        <span>{{ site.posts | size }} notes</span>
-    </div>
-
-    {% for post in site.posts %}
-
-    <article class="article-card">
-
-        <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">
-            {{ post.date | date: "%d %B %Y" }}
-        </time>
-
-        <h3>
-            <a href="{{ post.url | relative_url }}">
-                {{ post.title }}
-            </a>
-        </h3>
-
-        {% if post.description %}
-        <p>
-            {{ post.description }}
-        </p>
-        {% endif %}
-
-        <a
-            class="read-more"
-            href="{{ post.url | relative_url }}"
-        >
-            Baca →
-        </a>
-
-    </article>
-
-    {% else %}
-
-    <p>
-        Belum ada Catatan.
-    </p>
-
-    {% endfor %}
-
-</section>
-
-<section class="projects" id="projects" aria-labelledby="projects-title">
-    <div class="section-heading">
-        <div>
-            <p class="section-kicker">02 / PROJECTS</p>
-        </div>
-        {% assign project_pages = site.pages %}
-        {% assign project_count = 0 %}
-        {% for project_page in project_pages %}
-            {% assign project_parts = project_page.url | remove_first: '/projects/' | remove_last: '/' | split: '/' %}
-            {% if project_page.url contains '/projects/' and project_parts.size == 1 and project_parts[0] != '' %}
-                {% assign project_count = project_count | plus: 1 %}
-            {% endif %}
-        {% endfor %}
-        <span>{{ project_count }} projects</span>
-    </div>
-
-    <div class="projects-grid">
-        {% assign project_number = 0 %}
-        {% for project_page in project_pages %}
-            {% assign project_parts = project_page.url | remove_first: '/projects/' | remove_last: '/' | split: '/' %}
-            {% if project_page.url contains '/projects/' and project_parts.size == 1 and project_parts[0] != '' %}
-                {% assign project_number = project_number | plus: 1 %}
-                {% assign project_slug = project_parts[0] %}
-                {% assign project_words = project_slug | replace: '-', ' ' | split: ' ' %}
-                {% capture project_fallback_title %}
-                    {% for word in project_words %}{{ word | capitalize }}{% unless forloop.last %} {% endunless %}{% endfor %}
-                {% endcapture %}
-
-                <article class="project-card">
-                    <a class="project-card-link" href="{{ project_page.url | relative_url }}">
-                        <div class="project-visual">
-                            {% if project_page.project_image %}
-                            <img
-                                src="{{ project_page.project_image | relative_url }}"
-                                alt="Ilustrasi {{ project_page.project_title | default: project_fallback_title | strip }}"
-                                loading="lazy"
-                                width="960"
-                                height="600"
-                            >
-                            {% endif %}
-                            <span class="project-visual-index">{% if project_number < 10 %}0{% endif %}{{ project_number }}</span>
-                        </div>
-                        <div class="project-card-content">
-                            <p class="project-label">{{ project_page.project_category | default: "PROJECT" }}</p>
-                            <h3>{{ project_page.project_title | default: project_fallback_title | strip }}</h3>
-                            <p class="project-description">{{ project_page.project_description | default: "Eksperimen dan karya yang saya bangun." }}</p>
-                            <span class="project-link">Lihat project <span aria-hidden="true">↗</span></span>
-                        </div>
-                    </a>
-                </article>
-            {% endif %}
-        {% endfor %}
-    </div>
-    {% if project_count == 0 %}
-        <p>Belum ada project.</p>
-    {% endif %}
-</section>
-
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

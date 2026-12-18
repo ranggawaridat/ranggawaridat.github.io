@@ -52,7 +52,7 @@ npm run dev
 npm run build
 ```
 
-Saat menjalankan `npm run build`, konfigurasi di `vite.config.ts` otomatis membuat halaman statis `dist/admin/index.html` sehingga endpoint `/admin` tetap dapat dibuka langsung saat sudah tayang di GitHub Pages.
+Saat menjalankan `npm run build`, konfigurasi di `vite.config.ts` otomatis membuat halaman statis `dist/admin/index.html` untuk endpoint `/admin` dan menyalin folder `projects/` di root repository (jika ada) ke `dist/projects/` agar seluruh demo sub-project lama tetap dapat diakses di GitHub Pages.
 
 ---
 
@@ -125,3 +125,29 @@ Buka file `src/data/portfolioData.ts`, lalu tambahkan item baru ke dalam array `
 > - `'Web App'`
 > - `'Interactive 3D'`
 > - `'Game'`
+
+### 3. Verifikasi & Deploy ke GitHub Pages
+Pastikan tidak ada error TypeScript maupun build sebelum push:
+
+```bash
+npm run lint
+npm run build
+git add .
+git commit -m "feat: tambah project baru"
+git push origin main
+```
+
+---
+
+## Deploy Otomatis (GitHub Actions)
+
+Repository ini sudah menyediakan workflow `.github/workflows/deploy.yml` yang akan otomatis mem-build folder `dist/` dan menayangkan website setiap kali ada `git push` ke branch `main`.
+
+> **Penting (Agar Tidak Blank / Whitescreen)**:
+> GitHub Pages **tidak boleh** diset ke *Deploy from a branch (`main / root`)* karena `index.html` mentah memanggil `/src/main.tsx` yang belum ter-compile. Pastikan sumber deploy diarahkan ke **GitHub Actions**.
+
+Langkah mengaktifkan di repository GitHub:
+1. Buka **Settings → Pages** di repository GitHub.
+2. Pada bagian **Build and deployment → Source**, ubah dari *Deploy from a branch* menjadi **GitHub Actions**.
+3. Lakukan `git push` ke branch `main` (atau buka tab **Actions** → pilih **Deploy Static Site to GitHub Pages** → klik **Run workflow**).
+

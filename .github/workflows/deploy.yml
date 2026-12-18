@@ -33,6 +33,12 @@ jobs:
           fi
       - name: Build static bundle
         run: npm run build
+      - name: Ensure static projects directory is included
+        run: |
+          if [ -d projects ] && [ ! -d dist/projects ]; then
+            mkdir -p dist/projects
+            cp -r projects/. dist/projects/
+          fi
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

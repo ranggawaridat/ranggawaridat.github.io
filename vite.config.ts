@@ -27,6 +27,17 @@ export default defineConfig(() => {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
 
+          // Preserve root-level /projects/* static sub-sites (e.g. Flutter web builds)
+          // in dist/projects/ when deploying via GitHub Actions.
+          const rootProjectsDir = path.resolve(__dirname, 'projects');
+          const distProjectsDir = path.resolve(distDir, 'projects');
+          if (fs.existsSync(distDir) && fs.existsSync(rootProjectsDir)) {
+            fs.cpSync(rootProjectsDir, distProjectsDir, {
+              recursive: true,
+              force: true,
+            });
+          }
+
           // Generate static dist/admin/index.html for GitHub Pages /admin route
           const indexHtmlPath = path.resolve(distDir, 'index.html');
           if (fs.existsSync(indexHtmlPath)) {

@@ -9,12 +9,22 @@ import {
 import { getAllNotes, type ArticleNote } from './utils/notesLoader';
 import { ProjectCard } from './components/ProjectCard';
 import { ProjectModal } from './components/ProjectModal';
-import { ArticleReaderModal } from './components/ArticleReaderModal';
+import { ArticleReaderPage } from './components/ArticleReaderPage';
 import { AdminPage } from './components/AdminPage';
 
 function isAdminLocation(): boolean {
   const path = window.location.pathname.replace(/\/+$/, '');
   return path.endsWith('/admin') || window.location.hash === '#/admin';
+}
+
+function getArticleIdFromLocation(): string | null {
+  const match = window.location.hash.match(/^#\/article\/(.+)$/);
+  if (!match) return null;
+  try {
+    return decodeURIComponent(match[1]);
+  } catch {
+    return null;
+  }
 }
 
 export default function App() {
@@ -27,10 +37,16 @@ export default function App() {
   const [showAllNotes, setShowAllNotes] = useState(false);
   const [notes, setNotes] = useState<ArticleNote[]>(() => getAllNotes());
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
-  const [activeNote, setActiveNote] = useState<ArticleNote | null>(null);
+  const [articleId, setArticleId] = useState<string | null>(() =>
+    getArticleIdFromLocation()
+  );
+  const [articleReturnHash, setArticleReturnHash] = useState('');
 
   useEffect(() => {
-    const syncRoute = () => setIsAdminRoute(isAdminLocation());
+    const syncRoute = () => {
+      setIsAdminRoute(isAdminLocation());
+      setArticleId(getArticleIdFromLocation());
+    };
     window.addEventListener('popstate', syncRoute);
     window.addEventListener('hashchange', syncRoute);
     return () => {
@@ -41,6 +57,27 @@ export default function App() {
 
   const refreshNotes = () => {
     setNotes(getAllNotes());
+  };
+
+  const handleOpenNote = (note: ArticleNote) => {
+    if (!getArticleIdFromLocation()) {
+      setArticleReturnHash(isAdminLocation() ? '#/admin' : '');
+    }
+    window.history.pushState(
+      {},
+      '',
+      `${window.location.pathname}#/article/${encodeURIComponent(note.id)}`
+    );
+    setArticleId(note.id);
+  };
+
+  const handleBackFromArticle = () => {
+    const target = articleReturnHash
+      ? `${window.location.pathname}${articleReturnHash}`
+      : window.location.pathname;
+    window.history.pushState({}, '', target);
+    setArticleId(null);
+    setIsAdminRoute(articleReturnHash === '#/admin');
   };
 
   const handleBackHome = () => {
@@ -79,19 +116,24 @@ export default function App() {
 
   const visibleNotes = showAllNotes ? notes : notes.slice(0, 5);
 
+  if (articleId) {
+    return (
+      <ArticleReaderPage
+        note={notes.find((item) => item.id === articleId) || null}
+        allNotes={notes}
+        onBack={handleBackFromArticle}
+        onSelectNote={handleOpenNote}
+      />
+    );
+  }
+
   if (isAdminRoute) {
     return (
       <>
         <AdminPage
           onBackHome={handleBackHome}
           onNotesChanged={refreshNotes}
-          onOpenNote={(note) => setActiveNote(note)}
-        />
-        <ArticleReaderModal
-          note={activeNote}
-          allNotes={notes}
-          onClose={() => setActiveNote(null)}
-          onSelectNote={setActiveNote}
+          onOpenNote={handleOpenNote}
         />
       </>
     );
@@ -241,7 +283,7 @@ export default function App() {
                 <h3 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-zinc-900">
                   <button
                     type="button"
-                    onClick={() => setActiveNote(note)}
+                    onClick={() => handleOpenNote(note)}
                     className="text-left transition-colors duration-150 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                   >
                     {note.title}
@@ -254,7 +296,7 @@ export default function App() {
                 )}
                 <button
                   type="button"
-                  onClick={() => setActiveNote(note)}
+                  onClick={() => handleOpenNote(note)}
                   className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                 >
                   <span>Baca</span>
@@ -386,12 +428,6 @@ export default function App() {
         onClose={() => setActiveProject(null)}
       />
 
-      <ArticleReaderModal
-        note={activeNote}
-        allNotes={notes}
-        onClose={() => setActiveNote(null)}
-        onSelectNote={setActiveNote}
-      />
     </div>
   );
 }

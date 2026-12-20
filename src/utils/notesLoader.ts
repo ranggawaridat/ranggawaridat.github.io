@@ -1,4 +1,4 @@
-import { marked } from 'marked';
+import { marked, Renderer } from 'marked';
 
 export interface ArticleNote {
   id: string;
@@ -173,8 +173,40 @@ function sanitizeHtml(html: string): string {
 }
 
 export function renderMarkdownHtml(markdown: string): string {
-  const rawHtml = marked.parse(markdown, { async: false }) as string;
+  const renderer = new Renderer();
+  const headingIds = new Map<string, number>();
+
+  renderer.heading = function ({ tokens, depth }) {
+    const inlineHtml = this.parser.parseInline(tokens);
+    const plainText = inlineHtml
+      .replace(/<[^>]*>/g, '')
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'");
+    const baseId = slugifyHeading(plainText);
+    const count = headingIds.get(baseId) || 0;
+    headingIds.set(baseId, count + 1);
+    const id = count === 0 ? baseId : `${baseId}-${count + 1}`;
+
+    return `<h${depth} id="${id}">${inlineHtml}</h${depth}>`;
+  };
+
+  const rawHtml = marked.parse(markdown, {
+    async: false,
+    renderer,
+  }) as string;
   return sanitizeHtml(rawHtml);
+}
+
+function slugifyHeading(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/&/g, '')
+    .replace(/[^\p{L}\p{N}\s-]/gu, '')
+    .trim()
+    .replace(/\s+/g, '-');
 }
 
 export function buildMarkdownFileContent(input: {

@@ -26,7 +26,7 @@ Website arsip pribadi dan portofolio karya **Rangga Waridat** ([ranggawaridat.gi
 ├── src/
 │   ├── components/
 │   │   ├── AdminPage.tsx          # Halaman tersembunyi /admin (Article Studio)
-│   │   ├── ArticleReaderModal.tsx # Modal pembaca artikel Markdown
+│   │   ├── ArticleReaderPage.tsx # Halaman pembaca artikel Markdown
 │   │   ├── ProjectCard.tsx        # Kartu project di grid utama
 │   │   └── ProjectModal.tsx       # Modal detail project
 │   ├── content/notes/             # Kumpulan file artikel Markdown (*.md)

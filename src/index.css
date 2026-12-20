@@ -56,6 +56,12 @@
   line-height: 1.25;
 }
 
+.prose-archive h2[id],
+.prose-archive h3[id],
+.prose-archive h4[id] {
+  scroll-margin-top: 6rem;
+}
+
 .prose-archive h2 {
   font-size: 1.45rem;
   padding-bottom: 0.5rem;

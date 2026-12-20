@@ -10,7 +10,7 @@ layout: default
 
 ## Daftar Isi
 
-1. [Prinsip Desain: Kapan Pattern Dibutuhkan?](#prinsip-desain)
+1. [Prinsip Desain: Kapan Pattern Dibutuhkan?](#prinsip-desain-kapan-pattern-dibutuhkan)
 2. [Strategy Pattern](#strategy-pattern)
 3. [Factory Pattern](#factory-pattern)
 4. [Adapter Pattern](#adapter-pattern)

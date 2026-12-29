@@ -9,21 +9,22 @@ tags: [go, notes, workflow]
 
 Teknologi yang digunakan:
 
-Teknologi| Fungsi
-Go| Backend programming language
-PostgreSQL| Relational database
-pgx| PostgreSQL driver
-Goose| Database migration
-Docker Compose| Menjalankan service
-Caddy| Reverse proxy dan static file server
-Makefile| Menyederhanakan perintah
-Bruno| API testing
-OpenAPI| API documentation
-Git| Version control
-GitHub Actions| Continuous Integration
-HTML, CSS, JavaScript| Frontend sederhana
+| Teknologi | Fungsi |
+| :--- | :--- |
+| Go | Backend programming language |
+| PostgreSQL | Relational database |
+| pgx | PostgreSQL driver |
+| Goose | Database migration |
+| Docker Compose | Menjalankan service |
+| Caddy | Reverse proxy dan static file server |
+| Makefile | Menyederhanakan perintah |
+| Bruno | API testing |
+| OpenAPI | API documentation |
+| Git | Version control |
+| GitHub Actions | Continuous Integration |
+| HTML, CSS, JavaScript | Frontend sederhana |
 
-Workflow utama
+## 1. Workflow utama
 
 1. Menentukan requirements.
 2. Membuat struktur project.
@@ -44,13 +45,13 @@ Workflow utama
 
 ---
 
-2. Requirements
+## 2. Requirements
 
 Sebelum menulis kode, tentukan terlebih dahulu apa yang akan dibangun.
 
 Kita akan membuat Task Management API.
 
-Fitur
+### Fitur
 
 - Membuat task.
 - Mengambil seluruh task.
@@ -58,35 +59,39 @@ Fitur
 - Memperbarui task.
 - Menghapus task.
 
-Contoh data
+### Contoh data
 
+```json
 {
   "id": 1,
   "title": "Learn Go Backend"
 }
+```
 
-API endpoints
+### API endpoints
 
-Method| Endpoint| Fungsi
-POST| "/tasks"| Membuat task
-GET| "/tasks"| Mengambil semua task
-GET| "/tasks/{id}"| Mengambil task berdasarkan ID
-PUT| "/tasks/{id}"| Memperbarui task
-DELETE| "/tasks/{id}"| Menghapus task
+| Method | Endpoint | Fungsi |
+| :--- | :--- | :--- |
+| POST | `/tasks` | Membuat task |
+| GET | `/tasks` | Mengambil semua task |
+| GET | `/tasks/{id}` | Mengambil task berdasarkan ID |
+| PUT | `/tasks/{id}` | Memperbarui task |
+| DELETE | `/tasks/{id}` | Menghapus task |
 
 Untuk tahap awal, kita akan membangun dua endpoint terlebih dahulu:
 
-- "POST /tasks"
-- "GET /tasks"
+- `POST /tasks`
+- `GET /tasks`
 
 Endpoint lainnya dapat ditambahkan setelah fondasi aplikasi berjalan.
 
 ---
 
-3. Project Structure
+## 3. Project Structure
 
 Gunakan struktur project berikut:
 
+```text
 task-api/
 │
 ├── cmd/
@@ -120,60 +125,71 @@ task-api/
 ├── compose.yaml
 ├── Caddyfile
 └── Makefile
+```
 
-Penjelasan direktori
+### Penjelasan direktori
 
-Direktori/File| Tanggung jawab
-"cmd/api"| Entry point aplikasi
-"internal/task"| Business domain task
-"model.go"| Struktur data
-"repository.go"| Akses database
-"service.go"| Business logic
-"handler.go"| HTTP request dan response
-"migrations"| Database migration
-"web"| Frontend
-".github/workflows"| CI/CD workflow
-"Dockerfile"| Instruksi build image
-"compose.yaml"| Konfigurasi service
-"Caddyfile"| Reverse proxy dan static file
-"Makefile"| Kumpulan perintah otomatis
+| Direktori/File | Tanggung jawab |
+| :--- | :--- |
+| `cmd/api` | Entry point aplikasi |
+| `internal/task` | Business domain task |
+| `model.go` | Struktur data |
+| `repository.go` | Akses database |
+| `service.go` | Business logic |
+| `handler.go` | HTTP request dan response |
+| `migrations` | Database migration |
+| `web` | Frontend |
+| `.github/workflows` | CI/CD workflow |
+| `Dockerfile` | Instruksi build image |
+| `compose.yaml` | Konfigurasi service |
+| `Caddyfile` | Reverse proxy dan static file |
+| `Makefile` | Kumpulan perintah otomatis |
 
 ---
 
-4. Initialize Project
+## 4. Initialize Project
 
 Buat direktori dan inisialisasi Go module.
 
+```bash
 mkdir task-api
 cd task-api
 
 go mod init task-api
+```
 
 Tambahkan dependency:
 
-go get github.com/jackc/pgx/v5
-go get github.com/joho/godotenv
+```bash
+go get [github.com/jackc/pgx/v5](https://github.com/jackc/pgx/v5)
+go get [github.com/joho/godotenv](https://github.com/joho/godotenv)
+```
 
 Install Goose CLI:
 
-go install github.com/pressly/goose/v3/cmd/goose@latest
+```bash
+go install [github.com/pressly/goose/v3/cmd/goose@latest](https://github.com/pressly/goose/v3/cmd/goose@latest)
+```
 
 Pastikan binary Goose tersedia di PATH.
 
 Jalankan:
 
+```bash
 go mod tidy
+```
 
-Perintah tersebut akan merapikan dependency dan menghasilkan "go.sum" jika diperlukan.
+Perintah tersebut akan merapikan dependency dan menghasilkan `go.sum` jika diperlukan.
 
 ---
 
-5. Environment Configuration
+## 5. Environment Configuration
 
 Gunakan environment variables untuk memisahkan konfigurasi dari source code.
 
-Buat file ".env":
+Buat file `.env`:
 
+```dotenv
 APP_ENV=development
 APP_PORT=8080
 
@@ -189,9 +205,11 @@ DATABASE_URL=postgres://taskuser:change-this-password@localhost:5432/taskdb?sslm
 GOOSE_DRIVER=postgres
 GOOSE_DBSTRING=postgres://taskuser:change-this-password@localhost:5432/taskdb?sslmode=disable
 GOOSE_MIGRATION_DIR=./migrations
+```
 
-Buat ".env.example":
+Buat `.env.example`:
 
+```dotenv
 APP_ENV=development
 APP_PORT=8080
 
@@ -207,47 +225,58 @@ DATABASE_URL=postgres://taskuser:your-password@localhost:5432/taskdb?sslmode=dis
 GOOSE_DRIVER=postgres
 GOOSE_DBSTRING=postgres://taskuser:your-password@localhost:5432/taskdb?sslmode=disable
 GOOSE_MIGRATION_DIR=./migrations
+```
 
-Perbedaan konfigurasi
+### Perbedaan konfigurasi
 
-Variable| Digunakan oleh
-"DATABASE_URL"| Aplikasi Go
-"GOOSE_DRIVER"| Goose CLI
-"GOOSE_DBSTRING"| Goose CLI
-"GOOSE_MIGRATION_DIR"| Goose CLI
+| Variable | Digunakan oleh |
+| :--- | :--- |
+| `DATABASE_URL` | Aplikasi Go |
+| `GOOSE_DRIVER` | Goose CLI |
+| `GOOSE_DBSTRING` | Goose CLI |
+| `GOOSE_MIGRATION_DIR` | Goose CLI |
 
 Ada dua hal yang perlu dipahami:
 
-Go application
+### Go application
 
-Go tidak otomatis membaca file ".env".
+Go tidak otomatis membaca file `.env`.
 
-Kita bisa menggunakan "godotenv":
+Kita bisa menggunakan `godotenv`:
 
+```go
 godotenv.Load()
+```
 
 Setelah itu, aplikasi dapat membaca environment variables menggunakan:
 
+```go
 os.Getenv("DATABASE_URL")
+```
 
-Goose CLI
+### Goose CLI
 
-Goose CLI secara default dapat membaca ".env" dari working directory saat dijalankan.
+Goose CLI secara default dapat membaca `.env` dari working directory saat dijalankan.
 
 Kita juga dapat menentukan file environment secara eksplisit:
 
+```bash
 goose -env config/development.env up
+```
 
 Atau menonaktifkan pemuatan environment file:
 
+```bash
 goose -env none up
+```
 
-Perlu diingat, kemampuan membaca ".env" tersebut merupakan fitur Goose CLI, bukan otomatis berlaku pada library Goose yang digunakan di dalam aplikasi Go.
+Perlu diingat, kemampuan membaca `.env` tersebut merupakan fitur Goose CLI, bukan otomatis berlaku pada library Goose yang digunakan di dalam aplikasi Go.
 
-Gitignore
+### Gitignore
 
-Buat ".gitignore":
+Buat `.gitignore`:
 
+```gitignore
 .env
 .env.*
 !.env.example
@@ -257,17 +286,19 @@ dist/
 coverage.out
 
 *.log
+```
 
 Jangan pernah memasukkan credential asli ke repository Git.
 
 ---
 
-6. PostgreSQL with Docker Compose
+## 6. PostgreSQL with Docker Compose
 
 Kita menggunakan Docker Compose untuk menjalankan PostgreSQL.
 
-Buat "compose.yaml":
+Buat `compose.yaml`:
 
+```yaml
 services:
   postgres:
     image: postgres:17-alpine
@@ -297,46 +328,60 @@ services:
 
 volumes:
   postgres_data:
+```
 
-Menjalankan PostgreSQL
+### Menjalankan PostgreSQL
 
+```bash
 docker compose up -d postgres
+```
 
 Periksa container:
 
+```bash
 docker compose ps
+```
 
 Lihat logs:
 
+```bash
 docker compose logs -f postgres
+```
 
 Masuk ke PostgreSQL:
 
+```bash
 docker compose exec postgres psql -U taskuser -d taskdb
+```
 
-Mengapa menggunakan volume?
+### Mengapa menggunakan volume?
 
 Container bersifat sementara. Jika container dihapus, data yang hanya tersimpan di filesystem container dapat hilang.
 
 Dengan named volume:
 
+```yaml
 volumes:
   - postgres_data:/var/lib/postgresql/data
+```
 
 Data PostgreSQL tetap tersimpan meskipun container dibuat ulang.
 
 ---
 
-7. Connect Go to PostgreSQL
+## 7. Connect Go to PostgreSQL
 
-Gunakan pgx melalui interface "database/sql".
+Gunakan pgx melalui interface `database/sql`.
 
 Tambahkan import driver:
 
-import _ "github.com/jackc/pgx/v5/stdlib"
+```go
+import _ "[github.com/jackc/pgx/v5/stdlib](https://github.com/jackc/pgx/v5/stdlib)"
+```
 
 Koneksi database:
 
+```go
 db, err := sql.Open(
     "pgx",
     os.Getenv("DATABASE_URL"),
@@ -349,45 +394,54 @@ if err != nil {
 if err := db.Ping(); err != nil {
     log.Fatal(err)
 }
+```
 
-"sql.Open()" belum tentu membuat koneksi fisik langsung. "db.Ping()" digunakan untuk memastikan database dapat dijangkau.
+`sql.Open()` belum tentu membuat koneksi fisik langsung. `db.Ping()` digunakan untuk memastikan database dapat dijangkau.
 
-Connection Pool
+### Connection Pool
 
 Konfigurasikan connection pool:
 
+```go
 db.SetMaxOpenConns(25)
 db.SetMaxIdleConns(10)
 db.SetConnMaxLifetime(5 * time.Minute)
+```
 
 Penjelasan:
 
-Method| Fungsi
-"SetMaxOpenConns"| Batas maksimum koneksi terbuka
-"SetMaxIdleConns"| Batas koneksi idle
-"SetConnMaxLifetime"| Batas umur koneksi
+| Method | Fungsi |
+| :--- | :--- |
+| `SetMaxOpenConns` | Batas maksimum koneksi terbuka |
+| `SetMaxIdleConns` | Batas koneksi idle |
+| `SetConnMaxLifetime` | Batas umur koneksi |
 
 Angka tersebut merupakan nilai awal untuk latihan, bukan konfigurasi universal untuk production.
 
 ---
 
-8. Database Migration with Goose
+## 8. Database Migration with Goose
 
 Database migration digunakan untuk mengelola perubahan struktur database secara terkontrol dan berurutan.
 
-Membuat migration
+### Membuat migration
 
+```bash
 goose create create_tasks sql
+```
 
 Goose akan membuat file migration dengan timestamp.
 
 Contoh nama:
 
+```text
 migrations/
 └── 20261229000000_create_tasks.sql
+```
 
-Isi migration
+### Isi migration
 
+```sql
 -- +goose Up
 CREATE TABLE tasks (
     id BIGSERIAL PRIMARY KEY,
@@ -397,28 +451,39 @@ CREATE TABLE tasks (
 
 -- +goose Down
 DROP TABLE tasks;
+```
 
-Menjalankan migration
+### Menjalankan migration
 
+```bash
 goose up
+```
 
 Melihat status:
 
+```bash
 goose status
+```
 
 Rollback satu migration:
 
+```bash
 goose down
+```
 
 Rollback seluruh migration:
 
+```bash
 goose down-to 0
+```
 
 Melihat versi migration:
 
+```bash
 goose version
+```
 
-Workflow migration
+### Workflow migration
 
 Setiap perubahan struktur database sebaiknya dibuat melalui migration.
 
@@ -431,25 +496,31 @@ Migration 4: Add index
 
 Hindari mengubah struktur database secara manual tanpa mencatat perubahan tersebut dalam migration.
 
-Perhatikan alamat database
+### Perhatikan alamat database
 
 Ketika Goose dijalankan dari host, gunakan:
 
+```text
 GOOSE_DBSTRING=postgres://taskuser:change-this-password@localhost:5432/taskdb?sslmode=disable
+```
 
 Ketika aplikasi Go dijalankan di dalam Docker Compose, alamat database menggunakan hostname service:
 
+```text
 postgres:5432
+```
 
-"localhost" dari dalam container API menunjuk ke container API itu sendiri, bukan container PostgreSQL.
+`localhost` dari dalam container API menunjuk ke container API itu sendiri, bukan container PostgreSQL.
 
 ---
 
-9. Backend Implementation
+## 9. Backend Implementation
 
 Kita menggunakan tiga lapisan utama:
 
+```text
 Handler → Service → Repository → Database
+```
 
 Masing-masing memiliki tanggung jawab yang berbeda.
 
@@ -457,23 +528,26 @@ Masing-masing memiliki tanggung jawab yang berbeda.
 - Service menangani business logic.
 - Repository menangani akses data.
 
-9.1 Model
+### 9.1 Model
 
-Buat "internal/task/model.go":
+Buat `internal/task/model.go`:
 
+```go
 package task
 
 type Task struct {
     ID    int64  `json:"id"`
     Title string `json:"title"`
 }
+```
 
 Model merepresentasikan data task yang digunakan oleh aplikasi.
 
-9.2 Repository
+### 9.2 Repository
 
-Buat "internal/task/repository.go":
+Buat `internal/task/repository.go`:
 
+```go
 package task
 
 import (
@@ -559,15 +633,17 @@ func (r *repository) FindAll(
 
     return tasks, nil
 }
+```
 
 Repository bertanggung jawab terhadap operasi database.
 
 Service tidak perlu mengetahui bagaimana SQL dijalankan.
 
-9.3 Service
+### 9.3 Service
 
-Buat "internal/task/service.go":
+Buat `internal/task/service.go`:
 
+```go
 package task
 
 import (
@@ -613,15 +689,17 @@ func (s *service) GetAllTasks(
 
     return s.repo.FindAll(ctx)
 }
+```
 
 Service menangani aturan bisnis.
 
 Contohnya, task tidak boleh memiliki title kosong.
 
-9.4 Handler
+### 9.4 Handler
 
-Buat "internal/task/handler.go":
+Buat `internal/task/handler.go`:
 
+```go
 package task
 
 import (
@@ -705,6 +783,7 @@ func (h *Handler) GetAllTasks(
 
     json.NewEncoder(w).Encode(tasks)
 }
+```
 
 Handler bertanggung jawab terhadap HTTP request dan response.
 
@@ -712,12 +791,13 @@ Pada aplikasi production, tambahkan validasi request yang lebih ketat, response 
 
 ---
 
-10. Dependency Injection and main.go
+## 10. Dependency Injection and main.go
 
 Sekarang seluruh komponen perlu dihubungkan.
 
-Buat "cmd/api/main.go":
+Buat `cmd/api/main.go`:
 
+```go
 package main
 
 import (
@@ -729,8 +809,8 @@ import (
 
     "task-api/internal/task"
 
-    "github.com/joho/godotenv"
-    _ "github.com/jackc/pgx/v5/stdlib"
+    "[github.com/joho/godotenv](https://github.com/joho/godotenv)"
+    _ "[github.com/jackc/pgx/v5/stdlib](https://github.com/jackc/pgx/v5/stdlib)"
 )
 
 func main() {
@@ -782,17 +862,21 @@ func main() {
 
     log.Fatal(server.ListenAndServe())
 }
+```
 
-Memahami Dependency Injection
+### Memahami Dependency Injection
 
 Perhatikan urutannya:
 
+```go
 repo := task.NewRepository(db)
 service := task.NewService(repo)
 handler := task.NewHandler(service)
+```
 
 Hubungan dependency:
 
+```text
 main.go
    │
    ▼
@@ -806,8 +890,9 @@ Repository
    │
    ▼
 Database
+```
 
-"main.go" bertugas menyusun dependency dan menjalankan aplikasi.
+`main.go` bertugas menyusun dependency dan menjalankan aplikasi.
 
 Komponen tidak perlu membuat dependency-nya sendiri.
 
@@ -815,10 +900,11 @@ Dengan begitu, setiap lapisan lebih mudah diuji dan diganti implementasinya.
 
 ---
 
-11. Dockerfile
+## 11. Dockerfile
 
-Buat "Dockerfile":
+Buat `Dockerfile`:
 
+```dockerfile
 FROM golang:1.27-alpine AS builder
 
 WORKDIR /app
@@ -840,10 +926,11 @@ COPY --from=builder /app/api .
 EXPOSE 8080
 
 CMD ["./api"]
+```
 
 Dockerfile menggunakan multi-stage build.
 
-Builder stage
+### Builder stage
 
 Digunakan untuk:
 
@@ -851,17 +938,19 @@ Digunakan untuk:
 - Mengompilasi aplikasi.
 - Menghasilkan binary.
 
-Runtime stage
+### Runtime stage
 
 Digunakan untuk menjalankan binary hasil build tanpa membawa seluruh Go toolchain.
 
-Sebelum melakukan build, pastikan "go.sum" sudah tersedia dengan menjalankan:
+Sebelum melakukan build, pastikan `go.sum` sudah tersedia dengan menjalankan:
 
+```bash
 go mod tidy
+```
 
 ---
 
-12. Caddy Reverse Proxy
+## 12. Caddy Reverse Proxy
 
 Caddy akan menjadi pintu masuk aplikasi.
 
@@ -871,8 +960,9 @@ Tugasnya:
 - Meneruskan request API ke backend.
 - Menyediakan HTTPS ketika dikonfigurasi dengan domain yang sesuai.
 
-Buat "Caddyfile":
+Buat `Caddyfile`:
 
+```caddyfile
 :80 {
     root * /srv
     encode gzip
@@ -887,9 +977,11 @@ Buat "Caddyfile":
         file_server
     }
 }
+```
 
 Contoh request:
 
+```text
 Browser
    │
    ▼
@@ -898,21 +990,27 @@ Caddy :80
    ├── /       → Frontend
    │
    └── /api/*  → Go API
+```
 
 Dengan konfigurasi tersebut:
 
+```text
 /api/tasks
+```
 
 akan diteruskan ke backend sebagai:
 
+```text
 /tasks
+```
 
 ---
 
-13. Complete Docker Compose
+## 13. Complete Docker Compose
 
-Setelah Dockerfile dan Caddy tersedia, kita dapat melengkapi "compose.yaml".
+Setelah Dockerfile dan Caddy tersedia, kita dapat melengkapi `compose.yaml`.
 
+```yaml
 services:
   postgres:
     image: postgres:17-alpine
@@ -976,24 +1074,27 @@ volumes:
   postgres_data:
   caddy_data:
   caddy_config:
+```
 
 Perhatikan perbedaan koneksi:
 
-Aplikasi| Host database
-Go berjalan di host| "localhost"
-Go berjalan di Docker| "postgres"
-Goose dijalankan dari host| "localhost"
+| Aplikasi | Host database |
+| :--- | :--- |
+| Go berjalan di host | `localhost` |
+| Go berjalan di Docker | `postgres` |
+| Goose dijalankan dari host | `localhost` |
 
-"depends_on" membantu mengatur urutan startup. Namun, "depends_on" biasa tidak menjamin API sudah siap menerima request ketika Caddy mulai berjalan. Untuk deployment yang lebih kuat, tambahkan healthcheck pada API dan mekanisme retry koneksi.
+`depends_on` membantu mengatur urutan startup. Namun, `depends_on` biasa tidak menjamin API sudah siap menerima request ketika Caddy mulai berjalan. Untuk deployment yang lebih kuat, tambahkan healthcheck pada API dan mekanisme retry koneksi.
 
 ---
 
-14. Makefile
+## 14. Makefile
 
 Makefile digunakan untuk menyederhanakan perintah yang sering digunakan.
 
-Buat "Makefile":
+Buat `Makefile`:
 
+```makefile
 APP_NAME=task-api
 GOOSE=goose
 
@@ -1046,82 +1147,115 @@ migrate-status:
 
 db-shell:
 	docker compose exec postgres sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"'
+```
 
-Contoh penggunaan
+### Contoh penggunaan
 
 Menjalankan aplikasi secara lokal:
 
+```bash
 make run
+```
 
 Build aplikasi:
 
+```bash
 make build
+```
 
 Menjalankan test:
 
+```bash
 make test
+```
 
 Menjalankan seluruh stack:
 
+```bash
 make up
+```
 
 Menghentikan container:
 
+```bash
 make down
+```
 
 Membuat migration:
 
+```bash
 make migrate-create name=create_tasks
+```
 
 Menjalankan migration:
 
+```bash
 make migrate-up
+```
 
 Melihat status migration:
 
+```bash
 make migrate-status
+```
 
 Masuk ke database:
 
+```bash
 make db-shell
+```
 
 Makefile bukan pengganti Docker, Goose, atau Go. Makefile hanya menjadi lapisan kemudahan untuk menjalankan perintah-perintah tersebut.
 
 ---
 
-15. Development and Database Workflow
+## 15. Development and Database Workflow
 
 Workflow pengembangan sehari-hari dapat dilakukan secara bertahap.
 
 Menjalankan database
 
+```bash
 docker compose up -d postgres
+```
 
 Membuat migration
 
+```bash
 make migrate-create name=create_tasks
+```
 
 Edit file migration yang dihasilkan.
 
 Menjalankan migration
 
+```bash
 make migrate-up
+```
 
 Menjalankan backend secara lokal
 
+```bash
 make run
+```
 
 Menguji aplikasi
 
+```bash
 make test
+```
 
 Menjalankan seluruh stack
 
+```bash
 make up
+```
 
 Melihat logs
 
+```bash
 make logs
+```
 
 Satu hal penting: selama pengembangan, kita dapat menjalankan Go secara langsung dari host agar proses debugging lebih mudah, sedangkan PostgreSQL tetap berjalan di Docker.
 
@@ -1129,49 +1263,61 @@ Untuk menguji keseluruhan deployment, jalankan seluruh service melalui Docker Co
 
 ---
 
-16. API Testing with Bruno
+## 16. API Testing with Bruno
 
 Sebelum membuat frontend, pastikan API bekerja sesuai kontrak yang diharapkan.
 
 Gunakan Bruno untuk menguji endpoint.
 
-POST /tasks
+### POST /tasks
 
 URL:
 
+```text
 POST http://localhost:8080/tasks
+```
 
 Request body:
 
+```json
 {
   "title": "Learn Go Backend"
 }
+```
 
 Expected response:
 
+```json
 {
   "id": 1,
   "title": "Learn Go Backend"
 }
+```
 
 Status:
 
+```text
 201 Created
+```
 
-GET /tasks
+### GET /tasks
 
 URL:
 
+```text
 GET http://localhost:8080/tasks
+```
 
 Expected response:
 
+```json
 [
   {
     "id": 1,
     "title": "Learn Go Backend"
   }
 ]
+```
 
 Apa yang harus diperiksa?
 
@@ -1186,7 +1332,7 @@ Jangan membuat frontend sebelum API selesai diuji.
 
 ---
 
-17. API Documentation with OpenAPI
+## 17. API Documentation with OpenAPI
 
 Setelah endpoint diuji, buat dokumentasi API menggunakan OpenAPI.
 
@@ -1194,6 +1340,7 @@ Dokumentasi ini menjelaskan kontrak antara frontend dan backend.
 
 Contoh spesifikasi sederhana:
 
+```yaml
 openapi: 3.0.3
 
 info:
@@ -1230,6 +1377,7 @@ paths:
       responses:
         "200":
           description: List of tasks
+```
 
 Dokumentasi dapat digunakan untuk:
 
@@ -1244,7 +1392,7 @@ Pastikan dokumentasi selalu mengikuti implementasi API yang sebenarnya.
 
 ---
 
-18. Frontend with AI Assistance
+## 18. Frontend with AI Assistance
 
 Setelah API diuji dan dokumentasinya tersedia, kita dapat membuat frontend sederhana menggunakan HTML, CSS, dan JavaScript.
 
@@ -1252,6 +1400,7 @@ AI dapat membantu menghasilkan frontend berdasarkan dokumentasi OpenAPI.
 
 Workflow:
 
+```text
 Go Backend
     │
     ▼
@@ -1265,11 +1414,13 @@ AI Generates Frontend
     │
     ▼
 Integration Testing
+```
 
-Instruksi untuk AI
+### Instruksi untuk AI
 
 Berikan dokumentasi OpenAPI kepada AI dan gunakan prompt seperti:
 
+```text
 Build a simple Task Management frontend using:
 
 - HTML
@@ -1289,9 +1440,11 @@ Requirements:
 7. Do not invent endpoints or response fields.
 
 Keep the frontend simple and maintainable.
+```
 
-Contoh HTML
+### Contoh HTML
 
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1321,9 +1474,11 @@ Contoh HTML
     <script src="app.js"></script>
 </body>
 </html>
+```
 
-Contoh JavaScript
+### Contoh JavaScript
 
+```javascript
 const API_URL = "/api/tasks";
 
 const form = document.querySelector("#task-form");
@@ -1388,6 +1543,7 @@ form.addEventListener("submit", async (event) => {
 });
 
 renderTasks();
+```
 
 Frontend ini masih sederhana. Selanjutnya dapat dikembangkan dengan loading indicator, notifikasi, validasi, dan tampilan yang lebih baik.
 
@@ -1395,64 +1551,79 @@ Prinsip penting: AI boleh membantu menulis frontend, tetapi kontrak API harus be
 
 ---
 
-19. Git Workflow
+## 19. Git Workflow
 
 Git digunakan untuk mengelola perubahan source code.
 
-Inisialisasi Git
+### Inisialisasi Git
 
+```bash
 git init
+```
 
 Periksa perubahan:
 
+```bash
 git status
+```
 
 Tambahkan file:
 
+```bash
 git add .
+```
 
 Buat commit:
 
+```bash
 git commit -m "feat: initialize task API"
+```
 
 Hubungkan repository GitHub:
 
-git remote add origin https://github.com/username/task-api.git
+```bash
+git remote add origin [https://github.com/username/task-api.git](https://github.com/username/task-api.git)
+```
 
 Push ke GitHub:
 
+```bash
 git branch -M main
 git push -u origin main
+```
 
-Conventional Commits
+### Conventional Commits
 
 Gunakan pola commit yang konsisten.
 
-Prefix| Kegunaan
-"feat"| Fitur baru
-"fix"| Memperbaiki bug
-"refactor"| Perubahan struktur kode
-"test"| Menambah atau mengubah test
-"docs"| Dokumentasi
-"chore"| Pemeliharaan project
+| Prefix | Kegunaan |
+| :--- | :--- |
+| `feat` | Fitur baru |
+| `fix` | Memperbaiki bug |
+| `refactor` | Perubahan struktur kode |
+| `test` | Menambah atau mengubah test |
+| `docs` | Dokumentasi |
+| `chore` | Pemeliharaan project |
 
 Contoh:
 
+```bash
 git commit -m "feat: add task repository"
 git commit -m "feat: add task service"
 git commit -m "feat: add task handler"
 git commit -m "test: add service tests"
 git commit -m "docs: add OpenAPI specification"
+```
 
 Commit sebaiknya merepresentasikan satu perubahan yang jelas dan mudah dipahami.
 
 ---
 
-20. GitHub Actions: Continuous Integration
+## 20. GitHub Actions: Continuous Integration
 
 Setelah source code dikelola menggunakan Git, kita dapat mengotomatisasi pemeriksaan kode menggunakan GitHub Actions.
 
-Apa itu GitHub Actions?
+### Apa itu GitHub Actions?
 
 GitHub Actions adalah layanan otomatisasi yang dapat menjalankan workflow ketika suatu event terjadi di repository.
 
@@ -1463,10 +1634,11 @@ Contohnya:
 - Ketika pull request diperbarui.
 - Ketika workflow dijalankan secara manual.
 
-Mengapa kita membutuhkannya?
+### Mengapa kita membutuhkannya?
 
 Bayangkan setiap kali melakukan perubahan kode, kita harus memeriksa semuanya secara manual:
 
+```text
 Push Code
    │
    ▼
@@ -1480,27 +1652,32 @@ Run Tests
    │
    ▼
 Build Application
+```
 
 GitHub Actions dapat menjalankan seluruh pemeriksaan tersebut secara otomatis.
 
 Jika salah satu pemeriksaan gagal, workflow akan menunjukkan bahwa perubahan belum lolos validasi.
 
-CI vs CD
+### CI vs CD
 
-Konsep| Fungsi
-CI| Menguji dan memvalidasi perubahan kode
-CD| Mengotomatisasi proses delivery atau deployment
+| Konsep | Fungsi |
+| :--- | :--- |
+| CI | Menguji dan memvalidasi perubahan kode |
+| CD | Mengotomatisasi proses delivery atau deployment |
 
 Untuk tahap awal, cukup implementasikan CI terlebih dahulu. Deployment otomatis dapat dipelajari setelah workflow aplikasi stabil.
 
-Membuat workflow
+### Membuat workflow
 
 Buat file:
 
+```text
 .github/workflows/ci.yaml
+```
 
 Isi:
 
+```yaml
 name: Go CI
 
 on:
@@ -1540,41 +1717,45 @@ jobs:
 
       - name: Build application
         run: go build -o /tmp/task-api ./cmd/api
+```
 
-Pastikan versi Go yang tercantum dalam "go.mod" sesuai dengan versi yang ingin digunakan.
+Pastikan versi Go yang tercantum dalam `go.mod` sesuai dengan versi yang ingin digunakan.
 
 Versi action di atas merupakan contoh konfigurasi; periksa versi stabil yang direkomendasikan GitHub saat mengimplementasikannya.
 
-Penjelasan setiap step
+### Penjelasan setiap step
 
-Step| Fungsi
-Checkout| Mengambil source code repository
-Setup Go| Menyiapkan Go environment
-Check formatting| Memastikan kode sudah diformat
-Download dependencies| Mengunduh dependency
-Go Vet| Memeriksa kemungkinan kesalahan kode
-Go Test| Menjalankan automated tests dengan race detector
-Build| Memastikan aplikasi dapat dikompilasi
+| Step | Fungsi |
+| :--- | :--- |
+| Checkout | Mengambil source code repository |
+| Setup Go | Menyiapkan Go environment |
+| Check formatting | Memastikan kode sudah diformat |
+| Download dependencies | Mengunduh dependency |
+| Go Vet | Memeriksa kemungkinan kesalahan kode |
+| Go Test | Menjalankan automated tests dengan race detector |
+| Build | Memastikan aplikasi dapat dikompilasi |
 
-Kapan workflow berjalan?
+### Kapan workflow berjalan?
 
 Ketika melakukan:
 
+```bash
 git add .
 git commit -m "feat: add task feature"
 git push origin main
+```
 
 GitHub Actions akan menjalankan workflow secara otomatis.
 
 Kamu dapat melihat hasilnya pada tab Actions di repository GitHub.
 
-Apakah CI membutuhkan database?
+### Apakah CI membutuhkan database?
 
 Untuk unit test yang tidak bergantung pada database, CI sederhana ini tidak membutuhkan PostgreSQL.
 
 Namun, ketika mulai menulis integration test yang benar-benar menguji PostgreSQL, kita dapat menambahkan PostgreSQL service ke workflow GitHub Actions.
 
-Tahap pengembangan CI/CD selanjutnya
+### Tahap pengembangan CI/CD selanjutnya
 
 Setelah CI dasar berjalan, pelajari secara bertahap:
 
@@ -1590,12 +1771,13 @@ Jangan terburu-buru membuat deployment otomatis sebelum memahami proses build, t
 
 ---
 
-21. Complete Development Workflow
+## 21. Complete Development Workflow
 
 Sekarang kita memiliki gambaran lengkap bagaimana seluruh komponen bekerja bersama.
 
-Development workflow
+### Development workflow
 
+```text
 Requirements
      │
      ▼
@@ -1642,9 +1824,11 @@ Git Workflow
      │
      ▼
 GitHub Actions CI
+```
 
-Gambaran arsitektur runtime
+### Gambaran arsitektur runtime
 
+```text
                  Browser
                     │
                     ▼
@@ -1666,26 +1850,28 @@ Gambaran arsitektur runtime
                            │
                            ▼
                        PostgreSQL
+```
 
-Peran setiap teknologi
+### Peran setiap teknologi
 
-Teknologi| Masalah yang diselesaikan
-Go| Menjalankan business logic
-PostgreSQL| Menyimpan data
-pgx| Menghubungkan Go dengan PostgreSQL
-Goose| Mengelola perubahan schema
-Docker| Mengemas aplikasi
-Docker Compose| Menjalankan beberapa service
-Caddy| Mengatur traffic HTTP
-Makefile| Menyederhanakan perintah
-Bruno| Menguji API
-OpenAPI| Mendokumentasikan kontrak API
-Git| Mengelola perubahan kode
-GitHub Actions| Mengotomatisasi validasi kode
+| Teknologi | Masalah yang diselesaikan |
+| :--- | :--- |
+| Go | Menjalankan business logic |
+| PostgreSQL | Menyimpan data |
+| pgx | Menghubungkan Go dengan PostgreSQL |
+| Goose | Mengelola perubahan schema |
+| Docker | Mengemas aplikasi |
+| Docker Compose | Menjalankan beberapa service |
+| Caddy | Mengatur traffic HTTP |
+| Makefile | Menyederhanakan perintah |
+| Bruno | Menguji API |
+| OpenAPI | Mendokumentasikan kontrak API |
+| Git | Mengelola perubahan kode |
+| GitHub Actions | Mengotomatisasi validasi kode |
 
 ---
 
-22. Engineering Recommendations
+## 22. Engineering Recommendations
 
 Beberapa prinsip penting yang perlu dibiasakan sejak awal.
 
@@ -1741,11 +1927,11 @@ Setiap perubahan penting harus melewati pemeriksaan otomatis sebelum digabungkan
 
 ---
 
-23. What to Learn Next
+## 23. What to Learn Next
 
 Setelah menyelesaikan project ini, ada beberapa area yang dapat dipelajari untuk meningkatkan kemampuan backend engineering.
 
-Go Programming
+### Go Programming
 
 - Error handling.
 - Interfaces.
@@ -1756,7 +1942,7 @@ Go Programming
 - Graceful shutdown.
 - Testing dan benchmarking.
 
-Database Engineering
+### Database Engineering
 
 - SQL fundamentals.
 - Indexing.
@@ -1766,7 +1952,7 @@ Database Engineering
 - Connection pooling.
 - Database locking.
 
-Backend Engineering
+### Backend Engineering
 
 - Authentication.
 - Authorization.
@@ -1777,7 +1963,7 @@ Backend Engineering
 - API versioning.
 - Idempotency.
 
-Testing
+### Testing
 
 - Unit testing.
 - Integration testing.
@@ -1785,7 +1971,7 @@ Testing
 - Testcontainers.
 - Load testing.
 
-Infrastructure
+### Infrastructure
 
 - Linux fundamentals.
 - Networking.
@@ -1795,7 +1981,7 @@ Infrastructure
 - CI/CD.
 - Monitoring dan logging.
 
-Distributed Systems
+### Distributed Systems
 
 - Caching.
 - Message broker.
@@ -1809,20 +1995,20 @@ Pelajari topik-topik tersebut secara bertahap. Fokus pertama adalah mampu memban
 
 ---
 
-24. Final Checklist
+## 24. Final Checklist
 
 Gunakan checklist berikut untuk memastikan project selesai.
 
-Project Setup
+### Project Setup
 
 - [ ] Membuat project Go.
 - [ ] Menginisialisasi Go module.
 - [ ] Membuat struktur direktori.
-- [ ] Membuat ".env".
-- [ ] Membuat ".env.example".
-- [ ] Membuat ".gitignore".
+- [ ] Membuat `.env`.
+- [ ] Membuat `.env.example`.
+- [ ] Membuat `.gitignore`.
 
-Database
+### Database
 
 - [ ] Menjalankan PostgreSQL dengan Docker.
 - [ ] Memahami connection string.
@@ -1832,18 +2018,18 @@ Database
 - [ ] Menjalankan migration.
 - [ ] Memahami rollback.
 
-Backend
+### Backend
 
 - [ ] Membuat model.
 - [ ] Membuat repository.
 - [ ] Membuat service.
 - [ ] Membuat handler.
-- [ ] Menghubungkan dependency melalui "main.go".
+- [ ] Menghubungkan dependency melalui `main.go`.
 - [ ] Membuat HTTP routes.
-- [ ] Mengimplementasikan POST "/tasks".
-- [ ] Mengimplementasikan GET "/tasks".
+- [ ] Mengimplementasikan `POST /tasks`.
+- [ ] Mengimplementasikan `GET /tasks`.
 
-Infrastructure
+### Infrastructure
 
 - [ ] Membuat Dockerfile.
 - [ ] Memahami multi-stage build.
@@ -1851,7 +2037,7 @@ Infrastructure
 - [ ] Mengonfigurasi Caddy.
 - [ ] Menjalankan seluruh service.
 
-Development Tools
+### Development Tools
 
 - [ ] Membuat Makefile.
 - [ ] Menjalankan perintah melalui Makefile.
@@ -1860,7 +2046,7 @@ Development Tools
 - [ ] Membuat dokumentasi OpenAPI.
 - [ ] Membuat frontend sederhana.
 
-Automation
+### Automation
 
 - [ ] Menginisialisasi Git.
 - [ ] Membuat commit secara teratur.
@@ -1873,7 +2059,9 @@ Automation
 
 ---
 
-Conclusion
+## Conclusion
+
+Membangun backend bukan hanya tentang menulis endpoint dan menjalankan server.
 
 Seorang backend engineer perlu memahami bagaimana setiap bagian aplikasi bekerja dan berinteraksi:
 
@@ -1887,3 +2075,5 @@ Seorang backend engineer perlu memahami bagaimana setiap bagian aplikasi bekerja
 - Bagaimana perubahan kode diperiksa secara otomatis.
 
 Project Task Management API ini merupakan fondasi untuk mempraktikkan keseluruhan workflow tersebut.
+
+Target akhirnya bukan sekadar aplikasi berhasil berjalan, tetapi mampu membangun ulang sistem serupa dari nol, memahami setiap keputusan teknis, dan mengetahui alasan setiap komponen digunakan.

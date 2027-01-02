@@ -56,14 +56,18 @@ export function ProjectCard({ project, onPreview }: ProjectCardProps) {
         </div>
 
         <h3 className="mt-2.5 font-display text-xl font-semibold tracking-tight text-zinc-900">
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors duration-150 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-          >
-            {project.title}
-          </a>
+          {project.liveUrl ? (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors duration-150 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            >
+              {project.title}
+            </a>
+          ) : (
+            project.title
+          )}
         </h3>
 
         <p className="mt-2 line-clamp-2 min-h-[46px] text-sm leading-relaxed text-zinc-600">
@@ -71,18 +75,33 @@ export function ProjectCard({ project, onPreview }: ProjectCardProps) {
         </p>
 
         <div className="mt-5 flex items-center justify-between gap-4 border-t border-zinc-100 pt-4 text-[13px] font-medium">
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap text-zinc-900 transition-colors duration-150 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-          >
-            <span>Lihat project</span>
-            <ArrowUpRight
-              className="h-4 w-4 text-blue-600 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              aria-hidden="true"
-            />
-          </a>
+          {project.liveUrl ? (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap text-zinc-900 transition-colors duration-150 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            >
+              <span>Lihat project</span>
+              <ArrowUpRight
+                className="h-4 w-4 text-blue-600 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </a>
+          ) : (
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap text-zinc-900 transition-colors duration-150 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            >
+              <span>Lihat repository</span>
+              <ArrowUpRight
+                className="h-4 w-4 text-blue-600 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </a>
+          )}
 
           <div className="flex items-center gap-4">
             <a

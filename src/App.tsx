@@ -1,5 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowDown, ArrowRight, Github, Instagram, Mail } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Github,
+  Instagram,
+  Mail,
+} from 'lucide-react';
 import {
   PROJECT_CATEGORIES,
   PROJECTS,
@@ -370,6 +377,20 @@ export default function App() {
                 </button>
               );
             })}
+
+            <a
+              href="https://github.com/ranggawaridat?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Repository GitHub lainnya"
+              className="inline-flex min-h-[38px] shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-medium text-zinc-600 transition-all duration-150 hover:bg-white/60 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            >
+              <span>Other</span>
+              <ArrowUpRight
+                className="h-3.5 w-3.5 text-zinc-400"
+                aria-hidden="true"
+              />
+            </a>
           </div>
 
           <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-2">

@@ -4,6 +4,9 @@ Website arsip pribadi dan portofolio karya **Rangga Waridat** ([ranggawaridat.gi
 
 ---
 
+![Homepage ranggawaridat.github.io](public/images/homepage.png)
+
+---
 ## Ringkasan Website
 
 - **`00 / ARCHIVE` (Hero)**: Tampilan pengantar minimalis 2D lengkap dengan potret pixel-art berlatar transparan dan navigasi cepat.
